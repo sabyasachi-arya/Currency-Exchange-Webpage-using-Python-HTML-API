@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-image: url("/static/bg.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+
+
+            h6 { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+            margin: 0; padding: 10px; width: auto; text-align: center; }
+        }
+        form {
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        select, input {
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px 15px;
+        }
+    </style>
+    <script>
+        function toggleTargetCurrency() {
+            const mode = document.querySelector("select[name='mode']").value;
+            const targetDiv = document.getElementById("targetCurrencyDiv");
+            if (mode === "2") {
+                targetDiv.style.display = "block";
+            } else {
+                targetDiv.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1 style="text-align: left; margin-bottom: 10px; background: rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 8px;">
+        Currency Converter
+    </h1>
+    <h2 style="text-align: left; margin-bottom: 10px; background: rgba(0, 0, 0, 0.5); padding: 5px; border-radius: 8px;">
+        By Using OpenExchangeRates API<br>
+        to achieve real time international currency convertion or foreign currency exchange rates
+    </h2>
+
+    <form method="POST">
+        <h2 style="text-align: center">
+        <label style="text-align: center" for="mode">Conversion Mode:</label>
+        <select name="mode" required onchange="toggleTargetCurrency()">
+            <option value="1">USD → Other Currency</option>
+            <option value="0">Other Currency → USD</option>
+            <option value="2">Other Currency → Other Currency</option>
+        </select>
+        </h2>
+        <label for="currency">Choose Currency:</label>
+        <select name="currency" required>
+            <option value="1">AED (UAE Dirham)</option>
+            <option value="2">EUR (Euro)</option>
+            <option value="3">INR (Indian Rupee)</option>
+            <option value="4">CAD (Canadian Dollar)</option>
+            <option value="5">KWD (Kuwaiti Dinar)</option>
+            <option value="6">GBP (British Pound Sterling)</option>
+            <option value="7">AUD (Australian Dollar)</option>
+            <option value="8">BDT (Bangladeshi Taka)</option>
+            <option value="9">CNY (Chinese Yuan)</option>
+            <option value="10">JPY (Japanese Yen)</option>
+        </select>
+
+        <div id="targetCurrencyDiv" style="display:none;">
+            <label for="target_currency">Convert to:</label>
+            <select name="target_currency">
+                <option value="1">AED (UAE Dirham)</option>
+                <option value="2">EUR (Euro)</option>
+                <option value="3">INR (Indian Rupee)</option>
+                <option value="4">CAD (Canadian Dollar)</option>
+                <option value="5">KWD (Kuwaiti Dinar)</option>
+                <option value="6">GBP (British Pound Sterling)</option>
+                <option value="7">AUD (Australian Dollar)</option>
+                <option value="8">BDT (Bangladeshi Taka)</option>
+                <option value="9">CNY (Chinese Yuan)</option>
+                <option value="10">JPY (Japanese Yen)</option>
+            </select>
+        </div>
+        <label for="amount">Enter Amount:</label>
+        <input type="number" step="0.01" name="amount" required>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if result %}
+        <h2 style="text-align: center; margin-bottom: 20px; background: rgba(0, 0, 0, 0.5); padding: 20px; border-radius: 8px;">
+            {{ result }}
+        </h2>
+    {% endif %}
+
+
+    <div id="clock" style="position: fixed; bottom: 0; left: 5%; transform: translateX(-50%);
+            margin: 0; padding: 10px; width: auto; text-align: left"></div>
+    <script> function updateClock() { let now = new Date();
+    document.getElementById("clock").textContent = now.toLocaleTimeString(); }
+    setInterval(updateClock, 1000); // update every second updateClock(); // initial call </script>
+
+    <h6 style="text-align: bottom">
+        This Project is done by sabyasachi-arya
+    </h6>
+</body>
+</html>
